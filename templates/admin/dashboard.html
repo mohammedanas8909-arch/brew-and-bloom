@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="admin">
+  <div class="admin-top">
+    <h1>Dashboard</h1>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost btn-small">Log out</button>
+    </form>
+  </div>
+  <div class="stats">
+    <div class="card stat"><span>{{ total_reservations }}</span>Reservations</div>
+    <div class="card stat"><span>{{ total_enquiries }}</span>Enquiries</div>
+    <div class="card stat"><span>{{ menu_items|length }}</span>Menu items</div>
+  </div>
+
+  <h2>Reservations</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Guest</th><th>When</th><th>Party</th><th>Requests</th><th>Status</th><th></th></tr>
+    {% for r in reservations %}
+    <tr>
+      <td>{{ r.name }}<br><small>{{ r.email }} · {{ r.phone }}</small></td>
+      <td>{{ r.date.strftime('%d %b %Y') }} {{ r.time }}</td>
+      <td>{{ r.guests }}</td>
+      <td>{{ r.special_requests or '—' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('reservation_status', rid=r.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="status" onchange="this.form.submit()" aria-label="Status">
+            {% for s in statuses %}<option{% if s == r.status %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </form>
+      </td>
+      <td>
+        <form method="post" action="{{ url_for('reservation_delete', rid=r.id) }}" onsubmit="return confirm('Delete this reservation?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-small">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="6">No reservations yet.</td></tr>{% endfor %}
+  </table></div>
+
+  <h2>Contact enquiries</h2>
+  <div class="table-wrap"><table>
+    <tr><th>From</th><th>Message</th><th>Received</th><th></th></tr>
+    {% for e in enquiries %}
+    <tr>
+      <td>{{ e.name }}<br><small>{{ e.email }}</small></td>
+      <td>{{ e.message }}</td>
+      <td>{{ e.created_at.strftime('%d %b %Y %H:%M') }}</td>
+      <td>
+        <form method="post" action="{{ url_for('enquiry_delete', eid=e.id) }}" onsubmit="return confirm('Delete this enquiry?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-small">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="4">No enquiries yet.</td></tr>{% endfor %}
+  </table></div>
+
+  <h2>Menu items</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Name</th><th>Category</th><th>Price</th><th></th></tr>
+    {% for m in menu_items %}
+    <tr>
+      <td>{{ m.name }}</td><td>{{ m.category.name }}</td><td>₹{{ m.price }}</td>
+      <td class="actions">
+        <a href="{{ url_for('admin_dashboard', edit=m.id) }}#menu-form">Edit</a>
+        <form method="post" action="{{ url_for('menu_delete', mid=m.id) }}" onsubmit="return confirm('Delete this menu item?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-small">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+
+  <h2 id="menu-form">{{ 'Edit menu item' if editing else 'Add menu item' }}</h2>
+  <form method="post" action="{{ url_for('menu_save') }}" class="form card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="{{ editing.id if editing }}">
+    <div class="grid-2">
+      <label class="field"><span>Name</span><input name="name" required maxlength="120" value="{{ editing.name if editing }}"></label>
+      <label class="field"><span>Price (INR)</span><input type="number" name="price" required min="0" max="10000" value="{{ editing.price if editing }}"></label>
+      <label class="field"><span>Category</span>
+        <select name="category_id">
+          {% for c in categories %}<option value="{{ c.id }}"{% if editing and editing.category_id == c.id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <label class="field"><span>Description</span><textarea name="description" rows="3" maxlength="500">{{ editing.description if editing }}</textarea></label>
+    <button class="btn" type="submit">{{ 'Save changes' if editing else 'Add item' }}</button>
+    {% if editing %}<a href="{{ url_for('admin_dashboard') }}">Cancel edit</a>{% endif %}
+  </form>
+</section>
+{% endblock %}

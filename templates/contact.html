@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="page-head reveal"><h1>Contact</h1><p>We would love to hear from you.</p></section>
+<div class="split">
+  <form method="post" class="form card reveal" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ field('name', 'Your name', 'text', values, errors, 'required maxlength="120"') }}
+    {{ field('email', 'Email', 'email', values, errors, 'required') }}
+    <label class="field"><span>Message</span>
+      <textarea name="message" rows="5" maxlength="2000" required>{{ values.get('message', '') }}</textarea>
+      {% if errors.get('message') %}<small class="err">{{ errors.get('message') }}</small>{% endif %}
+    </label>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+  <div class="card reveal">
+    <h3>Address</h3><p>12 MG Road, Hyderabad, Telangana</p>
+    <h3>Phone</h3><p><a href="tel:+919000000000">+91 90000 00000</a></p>
+    <h3>Email</h3><p><a href="mailto:hello@brewandbloom.example">hello@brewandbloom.example</a></p>
+    <h3>Opening Hours</h3><p>Monday – Sunday, 08:00 – 22:00</p>
+    <a class="btn btn-small" href="https://maps.google.com/?q=MG+Road+Hyderabad" target="_blank" rel="noopener">View on Google Maps</a>
+  </div>
+</div>
+{% endblock %}

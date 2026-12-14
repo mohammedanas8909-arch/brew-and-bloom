@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-head reveal"><h1>Our Story</h1><p>Slow coffee, made with care.</p></section>
+<img class="wide-img reveal" src="{{ photo('images/about') }}" alt="Espresso being served at Brew &amp; Bloom">
+<section class="section split">
+  <div class="reveal"><h2>The Café</h2><p>Brew &amp; Bloom began as a weekend stall and grew into a neighbourhood room for people who value a good cup and a quiet hour.</p></div>
+  <div class="card reveal"><h3>Our Philosophy</h3><p>Great coffee is traceable, roasted with restraint and brewed with attention. We would rather serve fewer drinks done well.</p></div>
+</section>
+<section class="section">
+  <h2 class="reveal">Quality Ingredients</h2>
+  <div class="quotes">
+    <div class="card reveal"><h3>Beans</h3><p>Single-origin lots from partner farms, roasted weekly in small batches.</p></div>
+    <div class="card reveal"><h3>Milk</h3><p>Fresh dairy and oat milk, steamed to order for silky texture.</p></div>
+    <div class="card reveal"><h3>Bakes</h3><p>Laminated pastries made each morning with cultured butter.</p></div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="reveal">From Bean to Cup</h2>
+  <ol class="steps">
+    <li class="card reveal"><strong>1. Select</strong> Beans are cupped and chosen for sweetness and clarity.</li>
+    <li class="card reveal"><strong>2. Roast</strong> Small batches are roasted to the profile of each origin.</li>
+    <li class="card reveal"><strong>3. Rest</strong> Beans rest for several days before brewing.</li>
+    <li class="card reveal"><strong>4. Brew</strong> Each cup is pulled or steeped to order, then served warm.</li>
+  </ol>
+</section>
+{% endblock %}

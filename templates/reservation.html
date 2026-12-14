@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Reserve a Table{% endblock %}
+{% block content %}
+<section class="page-head reveal"><h1>Reserve a Table</h1><p>We confirm every request personally.</p></section>
+<form method="post" class="form card reveal" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid-2">
+    {{ field('name', 'Full name', 'text', values, errors, 'required maxlength="120"') }}
+    {{ field('email', 'Email', 'email', values, errors, 'required') }}
+    {{ field('phone', 'Phone number', 'tel', values, errors, 'required') }}
+    {{ field('guests', 'Number of guests', 'number', values, errors, 'required min="1" max="12"') }}
+    {{ field('date', 'Reservation date', 'date', values, errors, 'required min="' ~ today ~ '"') }}
+    {{ field('time', 'Reservation time', 'time', values, errors, 'required min="09:00" max="21:30" step="900"') }}
+  </div>
+  <label class="field"><span>Special requests</span>
+    <textarea name="special_requests" rows="4" maxlength="500">{{ values.get('special_requests', '') }}</textarea>
+  </label>
+  <button class="btn" type="submit">Request Reservation</button>
+</form>
+{% endblock %}

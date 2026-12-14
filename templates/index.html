@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Premium Artisan Coffee House</p>
+    <h1>A Little Pause.<br>A Better Brew.</h1>
+    <p class="lead">Small-batch beans, slow brewing and warm bakes, served in a room made for unhurried conversations.</p>
+    <div class="cta">
+      <a class="btn" href="{{ url_for('menu') }}">Explore Menu</a>
+      <a class="btn btn-ghost" href="{{ url_for('reservation') }}">Reserve a Table</a>
+    </div>
+  </div>
+  <img class="hero-art" src="{{ photo('images/hero') }}" alt="A latte beside a golden almond croissant">
+</section>
+
+<section class="section">
+  <h2 class="reveal">Featured</h2>
+  <div class="menu-grid">
+    {% for item in featured %}
+    <article class="card menu-card reveal">
+      <img class="card-img" src="{{ menu_image(item.name) }}" alt="{{ item.name }}" loading="lazy">
+      <div class="card-body"><h3>{{ item.name }}</h3><p>{{ item.description }}</p><strong>₹{{ item.price }}</strong></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section split">
+  <div class="reveal">
+    <h2>Our Café</h2>
+    <p>We started with one question: what would coffee taste like if nobody rushed it? Every cup is roasted in small batches and brewed to order.</p>
+  </div>
+  <div class="card reveal">
+    <h3>Opening Hours</h3>
+    <ul class="hours"><li><span>Monday – Sunday</span><span>08:00 – 22:00</span></li></ul>
+    <h3>Visit Us</h3>
+    <p>12 MG Road, Hyderabad, Telangana</p>
+    <a href="https://maps.google.com/?q=MG+Road+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<section class="section bg-photo">
+  <h2 class="reveal">What Guests Say</h2>
+  <div class="quotes">
+    <blockquote class="card reveal">"The cardamom cortado alone is worth the trip. Calm, beautiful space."</blockquote>
+    <blockquote class="card reveal">"Best croissant in the city, and the staff remember your order."</blockquote>
+    <blockquote class="card reveal">"We held our team meeting here and it felt like a retreat."</blockquote>
+  </div>
+</section>
+{% endblock %}

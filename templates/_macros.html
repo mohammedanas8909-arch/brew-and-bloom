@@ -1,0 +1,7 @@
+{% macro field(name, label, type='text', values={}, errors={}, extra='') -%}
+<label class="field">
+  <span>{{ label }}</span>
+  <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ values.get(name, '') }}" {{ extra }}>
+  {%- if errors.get(name) %}<small class="err">{{ errors.get(name) }}</small>{% endif %}
+</label>
+{%- endmacro %}

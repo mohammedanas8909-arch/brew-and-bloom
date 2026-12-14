@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+{% set captions = {
+  'Classic Espresso': 'Bold, bright and ready in seconds. Your perfect start.',
+  'Ristretto': 'Short, sweet and intense. Espresso at its most honest.',
+  'Brew & Bloom Latte': 'Our signature. Silky milk, rose-honey foam and a little art in every cup.',
+  'Cardamom Cortado': 'Warm spice meets smooth espresso. A café favourite.',
+  'Nitro Cold Brew': 'Steeped slow and poured with nitrogen. Creamy as a cloud.',
+  'Coconut Cold Brew': 'Smooth, tropical and refreshing. A taste of sunshine.',
+  'Jasmine Pearl': 'Hand-rolled leaves that bloom in hot water. Pure calm.',
+  'Masala Chai': 'Ginger, cardamom and warm milk. Like a hug in a cup.',
+  'Dark Chocolate Mousse': 'Rich, velvety and made to melt. Save room for this.',
+  'Almond Croissant': 'Golden, flaky and twice baked. Best enjoyed with your coffee.',
+  'Sourdough Toast': 'Crisp crust, cultured butter and slow-risen goodness.'
+} %}
+<section class="page-head reveal"><h1>Our Menu</h1></section>
+<div class="filters" role="group" aria-label="Filter by category">
+  <button class="chip is-active" data-filter="all">All</button>
+  {% for c in categories %}
+  <button class="chip" data-filter="{{ c.name|lower|replace(' ', '-') }}">{{ c.name }}</button>
+  {% endfor %}
+</div>
+<div class="menu-grid">
+  {% for c in categories %}{% for item in c.items %}
+  <article class="card menu-card reveal" tabindex="0" data-category="{{ c.name|lower|replace(' ', '-') }}">
+    <div class="card-media">
+      <img class="card-img" src="{{ menu_image(item.name) }}" alt="{{ item.name }}" loading="lazy">
+      <div class="card-overlay" aria-hidden="true">
+        <p>{{ captions.get(item.name, item.description) }}</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="tag">{{ c.name }}</span>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <strong>₹{{ item.price }}</strong>
+    </div>
+  </article>
+  {% endfor %}{% endfor %}
+</div>
+{% endblock %}

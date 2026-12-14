@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<section class="page-head reveal"><h1>Gallery</h1><p>A glimpse of the café.</p></section>
+<div class="gallery reveal">
+  {% for n in range(1, 11) %}
+  {% set src = photo('images/gallery/gallery-%d' % n) %}
+  <button class="gallery-tile" data-src="{{ src }}" data-caption="Brew &amp; Bloom, moment {{ n }}">
+    <img src="{{ src }}" alt="Café scene {{ n }}" loading="lazy">
+  </button>
+  {% endfor %}
+</div>
+<div id="lightbox" class="lightbox" hidden>
+  <img class="lb-img" alt="">
+  <p class="lb-caption"></p>
+  <button class="lb-close" aria-label="Close">&times;</button>
+</div>
+{% endblock %}
